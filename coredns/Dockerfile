@@ -6,7 +6,7 @@ RUN set -ex \
         && cd /usr/src/coredns && make \
         && rm -rf /var/cache/apk/*
 ##### Runtime
-FROM alpine:3.24.4 AS runtime
+FROM alpine:3.25.0 AS runtime
 ADD entrypoint.sh /entrypoint.sh
 COPY --from=builder /usr/src/coredns/coredns /usr/bin/coredns
 RUN set -ex \
