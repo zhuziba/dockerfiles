@@ -5,7 +5,7 @@ RUN set -ex \
         && git clone --depth 1 --branch "$MOSDNSX_VERSION" https://github.com/pmkol/mosdns-x.git /usr/src/mosdns-x && cd /usr/src/mosdns-x && go build -trimpath -o /usr/src/mosdns-x/mosdns -a -ldflags '-extldflags "-static"' \
         && rm -rf /var/cache/apk/*
 
-FROM alpine:3.24.4 AS runtime
+FROM alpine:3.25.0 AS runtime
 COPY --from=builder /usr/src/mosdns-x/mosdns /usr/bin/mosdns
 ADD entrypoint.sh /entrypoint.sh
 RUN set -ex \

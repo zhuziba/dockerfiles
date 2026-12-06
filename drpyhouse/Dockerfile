@@ -1,4 +1,4 @@
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 ARG DRPYHOUSE_COMMIT=f72f6632002647cb18f060dda4a92791ce4f4122
 ADD entrypoint.sh /entrypoint.sh
 RUN set -ex \

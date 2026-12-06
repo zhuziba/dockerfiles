@@ -1,4 +1,4 @@
-FROM alpine:3.24.4 AS builder
+FROM alpine:3.25.0 AS builder
 ARG TECHNITIUM_VERSION=15.6.2
 RUN set -ex \
         && apk add wget \
@@ -6,7 +6,7 @@ RUN set -ex \
         && echo "51f2d4ebaf156a85035e820afde5e1d428f1920a37d7f0c65203fb1766917e08  /tmp/DnsServerPortable.tar.gz" | sha256sum -c - \
         && rm -rf /var/cache/apk/*
 ##### Runtime
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 ADD entrypoint.sh /entrypoint.sh
 COPY --from=builder /tmp/DnsServerPortable.tar.gz /tmp/DnsServerPortable.tar.gz
 RUN set -ex \

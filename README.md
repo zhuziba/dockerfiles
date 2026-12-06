@@ -108,7 +108,7 @@ docker buildx build \
 
 ### 依赖版本与容器进程
 
-Dockerfile 固定上游应用发布版或 Git 提交；Go 构建使用 `golang:1.27.4-alpine3.24`，Alpine 镜像固定到 `3.24.4`。更新依赖时，修改相应 Dockerfile 中的 `ARG ..._VERSION` 或 `ARG ..._COMMIT`；提交前确认上游对应版本仍提供所需架构的文件。Mihomo geosite 规则使用固定的 GitHub Release Asset ID 和 SHA-256，OpenList 与 Technitium 安装包也在构建时校验上游提供的摘要。Alpine 软件包仓库会继续提供更新，因此这不等同于逐字节完全可复现构建。
+Dockerfile 固定上游应用发布版或 Git 提交；Go 构建使用官方可用的 `golang:1.27.4-alpine3.24`，其他 Alpine 镜像固定到 `3.25.0`。更新依赖时，修改相应 Dockerfile 中的 `ARG ..._VERSION` 或 `ARG ..._COMMIT`；提交前确认上游对应版本仍提供所需架构的文件。Mihomo geosite 规则使用固定的 GitHub Release Asset ID 和 SHA-256，OpenList 与 Technitium 安装包也在构建时校验上游提供的摘要。Alpine 软件包仓库会继续提供更新，因此这不等同于逐字节完全可复现构建。
 
 Node.js 项目有锁文件时使用冻结安装（`npm ci` 或 `pnpm install --frozen-lockfile`）。没有提交锁文件的上游项目仍可能在固定源码提交下解析到不同的传递依赖版本。
 

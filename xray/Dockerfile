@@ -1,4 +1,4 @@
-FROM alpine:3.24.4 AS builder
+FROM alpine:3.25.0 AS builder
 ARG XRAY_VERSION=26.11.9
 ARG TARGETARCH
 RUN set -ex \
@@ -13,7 +13,7 @@ RUN set -ex \
         && unzip -q /tmp/Xray.zip -d /tmp/xray \
         && chmod +x /tmp/xray/xray
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 COPY --from=builder /tmp/xray/xray /usr/bin/xray
 RUN set -ex \
         && apk update -f && apk upgrade \
