@@ -1,5 +1,5 @@
 FROM alpine:3.25.0 AS builder
-ARG ADGUARDHOME_VERSION=1.0.1
+ARG ADGUARDHOME_VERSION=1.0.2
 RUN set -ex \
     && apk add --no-cache curl \
     && ARCH=$(uname -m) \

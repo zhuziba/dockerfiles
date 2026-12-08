@@ -1,7 +1,7 @@
 FROM alpine:3.25.0 AS builder
 ARG CLASH_VERSION=1.19.34
 ARG GEOIP_RELEASE=202612030025
-ARG YACD_COMMIT=a62521f7c845e9aa028f6c7470eced5034acb330
+ARG YACD_COMMIT=aa14bc21bf8e270a5db94a17bfa400aa9e0e3edd
 RUN set -ex \
     && apk --no-cache add curl wget \
     && ARCH=$(uname -m) \
@@ -18,8 +18,8 @@ RUN set -ex \
         -H "Accept: application/octet-stream" \
         -H "X-GitHub-Api-Version: 2022-11-28" \
         -o /tmp/geosite.dat \
-        "https://api.github.com/repos/MetaCubeX/meta-rules-dat/releases/assets/839303009" \
-    && echo "96d7213b0ac12facf99e85375b02b2c719b20b931260957147fbc9f96d535e8e  /tmp/geosite.dat" | sha256sum -c - \
+        "https://api.github.com/repos/MetaCubeX/meta-rules-dat/releases/assets/849369263" \
+    && echo "2c32b3a1d6005b315807a16eef9a12dae148a472658d9954e675edd216ca2002  /tmp/geosite.dat" | sha256sum -c - \
     && wget -O /tmp/gh-pages.zip https://github.com/MetaCubeX/Yacd-meta/archive/${YACD_COMMIT}.zip \
     && rm -rf /var/cache/apk/*
 
