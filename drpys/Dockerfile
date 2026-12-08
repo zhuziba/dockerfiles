@@ -8,6 +8,7 @@ RUN set -ex \
         && echo "Asia/Shanghai" > /etc/timezone \
         && git clone https://github.com/Hululu007/drpy-node /usr/local/app \
         && git -C /usr/local/app checkout --detach "$DRPYS_COMMIT" \
+        && cd /usr/local/app && sed -i 's#https://registry.npmmirror.com/#https://registry.npmjs.org/#g' package-lock.json \
         && cd /usr/local/app  && npm ci && npm install -g pm2@7.1.4 \
         && chmod +x /entrypoint.sh \
         && rm -rf /usr/local/app/soft/7z2409-x64.exe \
