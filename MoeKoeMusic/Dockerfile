@@ -7,9 +7,9 @@ RUN git clone https://github.com/MoeKoeMusic/MoeKoeMusic.git app
 RUN git -C /usr/src/app checkout --detach "$MOEKOE_COMMIT"
 RUN git clone https://github.com/MakcRe/KuGouMusicApi api
 RUN git -C /usr/src/api checkout --detach "$KUGOU_API_COMMIT"
-RUN cd /usr/src/app && npm ci && npm run build:docker
-RUN npm install --global pnpm@12.26.0 \
- && cd /usr/src/api && pnpm install --frozen-lockfile
+RUN npm install --global pnpm@12.26.0
+RUN cd /usr/src/app && pnpm install --frozen-lockfile && pnpm run build:docker
+RUN cd /usr/src/api && pnpm install --frozen-lockfile
 
 FROM alpine:3.25.0 AS runtime
 ENV PORT=6521
