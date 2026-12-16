@@ -1,6 +1,6 @@
-FROM alpine:3.25.0 AS builder
+FROM alpine:3.25.1 AS builder
 ARG V2RAYA_VERSION=2.5.17
-ARG V2RAY_RULES_RELEASE=202612072204
+ARG V2RAY_RULES_RELEASE=202612152204
 RUN set -ex \
         && apk add  v2ray wget \
         && wget -O /tmp/geoip.dat https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${V2RAY_RULES_RELEASE}/geoip.dat \
@@ -12,7 +12,7 @@ RUN set -ex \
         && rm -rf /var/cache/apk/*
 
 ##### Runtime
-FROM alpine:3.25.0 AS runtime
+FROM alpine:3.25.1 AS runtime
 ENV PATH=$PATH:/usr/share/v2ray
 COPY --from=builder /usr/bin/v2ray /usr/share/v2ray/v2ray
 COPY --from=builder /tmp/geoip.dat /usr/local/share/v2ray/geoip.dat

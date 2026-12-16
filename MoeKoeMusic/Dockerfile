@@ -1,17 +1,17 @@
-FROM alpine:3.25.0 AS builder
-ARG MOEKOE_COMMIT=da49f062c8210783067021ac8bb9ba654dff8e87
-ARG KUGOU_API_COMMIT=795b67b58a050c4411bc12dd746118f5031ebf4c
+FROM alpine:3.25.1 AS builder
+ARG MOEKOE_COMMIT=51a00fd5b0c0d88db23e9303943f49bf03c680ba
+ARG KUGOU_API_COMMIT=308548850f76ce750bf076e6fbf3256044c2e390
 RUN apk add --no-cache git nodejs npm
 WORKDIR /usr/src
 RUN git clone https://github.com/MoeKoeMusic/MoeKoeMusic.git app
 RUN git -C /usr/src/app checkout --detach "$MOEKOE_COMMIT"
 RUN git clone https://github.com/MakcRe/KuGouMusicApi api
 RUN git -C /usr/src/api checkout --detach "$KUGOU_API_COMMIT"
-RUN npm install --global pnpm@12.26.0
+RUN npm install --global pnpm@12.29.0
 RUN cd /usr/src/app && pnpm install --frozen-lockfile && pnpm run build:docker
 RUN cd /usr/src/api && pnpm install --frozen-lockfile
 
-FROM alpine:3.25.0 AS runtime
+FROM alpine:3.25.1 AS runtime
 ENV PORT=6521
 RUN apk add --no-cache tzdata nginx ca-certificates nodejs
 COPY --from=builder /usr/src/api /app/api/
