@@ -1,6 +1,6 @@
-FROM alpine:3.25.0 AS builder
-ARG CLASH_VERSION=1.19.34
-ARG GEOIP_RELEASE=202612030025
+FROM alpine:3.25.1 AS builder
+ARG CLASH_VERSION=1.19.35
+ARG GEOIP_RELEASE=202612111518
 ARG YACD_COMMIT=aa14bc21bf8e270a5db94a17bfa400aa9e0e3edd
 RUN set -ex \
     && apk --no-cache add curl wget \
@@ -18,12 +18,12 @@ RUN set -ex \
         -H "Accept: application/octet-stream" \
         -H "X-GitHub-Api-Version: 2022-11-28" \
         -o /tmp/geosite.dat \
-        "https://api.github.com/repos/MetaCubeX/meta-rules-dat/releases/assets/849369263" \
-    && echo "2c32b3a1d6005b315807a16eef9a12dae148a472658d9954e675edd216ca2002  /tmp/geosite.dat" | sha256sum -c - \
+        "https://api.github.com/repos/MetaCubeX/meta-rules-dat/releases/assets/890791253" \
+    && echo "565d7c61d6b9c2510de96df7676641859f8741244ef6288b07282d7d6d37a9ba  /tmp/geosite.dat" | sha256sum -c - \
     && wget -O /tmp/gh-pages.zip https://github.com/MetaCubeX/Yacd-meta/archive/${YACD_COMMIT}.zip \
     && rm -rf /var/cache/apk/*
 
-FROM alpine:3.25.0 AS runtime
+FROM alpine:3.25.1 AS runtime
 ENV iptables=true \
     tun=false
 COPY --from=builder /usr/bin/mihomo /usr/bin/mihomo

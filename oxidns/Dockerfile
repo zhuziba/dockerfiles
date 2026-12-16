@@ -1,4 +1,4 @@
-FROM alpine:3.25.0 AS builder
+FROM alpine:3.25.1 AS builder
 ARG OXIDNS_VERSION=1.7.1
 RUN set -ex \
     && apk add --no-cache curl \
@@ -13,7 +13,7 @@ RUN set -ex \
     && chmod +x /oxidns \
     && rm /oxidns.tar.gz
 
-FROM alpine:3.25.0 AS runtime
+FROM alpine:3.25.1 AS runtime
 COPY --from=builder /oxidns /usr/bin/oxidns
 COPY --from=builder /webui /tmp/webui
 RUN set -ex \

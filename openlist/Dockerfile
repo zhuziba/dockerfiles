@@ -1,4 +1,4 @@
-FROM alpine:3.25.0
+FROM alpine:3.25.1
 ARG OPENLIST_VERSION=4.2.10
 VOLUME /opt/openlist/data/
 WORKDIR /opt/openlist/
