@@ -1,5 +1,5 @@
 FROM golang:1.27.5-alpine3.25 AS builder
-ARG SINGBOX_VERSION=v1.14.9
+ARG SINGBOX_VERSION=v1.14.11
 RUN set -ex \
         && apk add --no-cache git \
         && go install -v -tags with_clash_api,with_v2ray_api,with_dhcp,with_utls,with_quic,with_acme,with_ccm,with_gvisor,with_ocm github.com/sagernet/sing-box/cmd/sing-box@${SINGBOX_VERSION} \

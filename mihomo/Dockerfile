@@ -1,7 +1,7 @@
 FROM alpine:3.25.1 AS builder
-ARG CLASH_VERSION=1.19.35
-ARG GEOIP_RELEASE=202612111518
-ARG YACD_COMMIT=aa14bc21bf8e270a5db94a17bfa400aa9e0e3edd
+ARG CLASH_VERSION=1.19.36
+ARG GEOIP_RELEASE=202612240016
+ARG YACD_COMMIT=c8767f53a1325ef1d91a7120c1dbb6a83c3f92fd
 RUN set -ex \
     && apk --no-cache add curl wget \
     && ARCH=$(uname -m) \
@@ -14,12 +14,9 @@ RUN set -ex \
     && gunzip /usr/bin/mihomo.gz \
     && chmod +x /usr/bin/mihomo \
     && wget -O /tmp/Country.mmdb https://github.com/Loyalsoldier/geoip/releases/download/${GEOIP_RELEASE}/Country.mmdb \
-    && curl --fail --location --retry 3 \
-        -H "Accept: application/octet-stream" \
-        -H "X-GitHub-Api-Version: 2022-11-28" \
-        -o /tmp/geosite.dat \
-        "https://api.github.com/repos/MetaCubeX/meta-rules-dat/releases/assets/890791253" \
-    && echo "565d7c61d6b9c2510de96df7676641859f8741244ef6288b07282d7d6d37a9ba  /tmp/geosite.dat" | sha256sum -c - \
+    && curl --fail --location --retry 3 -o /tmp/geosite.dat \
+        "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat" \
+    && echo "1539862baf6ba6116a7021f47cc1966da4df3f8422f38fb7d17791e81b7a2cd6  /tmp/geosite.dat" | sha256sum -c - \
     && wget -O /tmp/gh-pages.zip https://github.com/MetaCubeX/Yacd-meta/archive/${YACD_COMMIT}.zip \
     && rm -rf /var/cache/apk/*
 
