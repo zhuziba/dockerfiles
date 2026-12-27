@@ -1,5 +1,5 @@
 FROM alpine:3.25.1 AS builder
-ARG XRAY_VERSION=26.11.9
+ARG XRAY_VERSION=26.12.22
 ARG TARGETARCH
 RUN set -ex \
         && apk add --no-cache ca-certificates curl unzip \

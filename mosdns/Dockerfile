@@ -4,9 +4,9 @@ RUN set -ex \
         && apk add --no-cache git curl wget make \
         && git clone --depth 1 --branch "$MOSDNS_VERSION" https://github.com/IrineSistiana/mosdns.git /usr/src/mosdns && cd /usr/src/mosdns && go build -trimpath -o /usr/src/mosdns/mosdns -a -ldflags '-extldflags "-static"' \
         && mkdir -p /rules \
-        && wget -O /rules/gfw.txt https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612152204/gfw.txt \
-        && wget -O /rules/accelerated-domains.china.conf https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612152204/china-list.txt \
-        && wget -O /rules/CN-ip-cidr.txt https://raw.githubusercontent.com/zhuziba/mosdnsrules/d72099c9884909f6e020871d641fddb8fc832ca3/CN-ip-cidr.txt \
+        && wget -O /rules/gfw.txt https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612262203/gfw.txt \
+        && wget -O /rules/accelerated-domains.china.conf https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612262203/china-list.txt \
+        && wget -O /rules/CN-ip-cidr.txt https://raw.githubusercontent.com/zhuziba/mosdnsrules/44a1d4074dd4093b91140ee0a7d9648830a6e3b4/CN-ip-cidr.txt \
         && rm -rf /var/cache/apk/*
 
 FROM alpine:3.25.1 AS runtime

@@ -1,5 +1,5 @@
 FROM golang:1.27.5-alpine3.25 AS builder
-ARG BLOCKY_VERSION=v0.38.0
+ARG BLOCKY_VERSION=v0.39.0
 RUN set -ex \
         && apk add --no-cache git \
         && git clone --depth 1 --branch "$BLOCKY_VERSION" https://github.com/0xERR0R/blocky.git /usr/src/blocky && cd /usr/src/blocky && go build -trimpath -o /usr/src/blocky/blocky -a -ldflags '-extldflags "-static"'
