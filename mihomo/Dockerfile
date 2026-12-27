@@ -14,11 +14,8 @@ RUN set -ex \
     && gunzip /usr/bin/mihomo.gz \
     && chmod +x /usr/bin/mihomo \
     && wget -O /tmp/Country.mmdb https://github.com/Loyalsoldier/geoip/releases/download/${GEOIP_RELEASE}/Country.mmdb \
-    && curl --fail --location --retry 3 \
-        -H "Accept: application/octet-stream" \
-        -H "X-GitHub-Api-Version: 2022-11-28" \
-        -o /tmp/geosite.dat \
-        "https://api.github.com/repos/MetaCubeX/meta-rules-dat/releases/assets/949714366" \
+    && curl --fail --location --retry 3 -o /tmp/geosite.dat \
+        "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat" \
     && echo "1539862baf6ba6116a7021f47cc1966da4df3f8422f38fb7d17791e81b7a2cd6  /tmp/geosite.dat" | sha256sum -c - \
     && wget -O /tmp/gh-pages.zip https://github.com/MetaCubeX/Yacd-meta/archive/${YACD_COMMIT}.zip \
     && rm -rf /var/cache/apk/*
