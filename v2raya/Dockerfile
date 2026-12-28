@@ -1,6 +1,6 @@
 FROM alpine:3.25.1 AS builder
 ARG V2RAYA_VERSION=2.5.18
-ARG V2RAY_RULES_RELEASE=202612262203
+ARG V2RAY_RULES_RELEASE=202612272203
 RUN set -ex \
         && apk add  v2ray wget \
         && wget -O /tmp/geoip.dat https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${V2RAY_RULES_RELEASE}/geoip.dat \

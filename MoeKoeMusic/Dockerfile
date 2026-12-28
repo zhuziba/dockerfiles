@@ -1,5 +1,5 @@
 FROM alpine:3.25.1 AS builder
-ARG MOEKOE_COMMIT=c426d96e6a30f85bdf9d9608156c22dfccb7944e
+ARG MOEKOE_COMMIT=ff57a4b99f81642ec02c1e97ce3b3d4fe7c5f25e
 ARG KUGOU_API_COMMIT=ea838d367cd13650920448e4777c52fabbbc72f3
 RUN apk add --no-cache git nodejs npm
 WORKDIR /usr/src
