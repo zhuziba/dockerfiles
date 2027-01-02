@@ -5,8 +5,8 @@ RUN set -ex \
         && git clone https://github.com/IrineSistiana/mosproxy.git /usr/src/mosproxy \
         && git -C /usr/src/mosproxy checkout --detach "$MOSPROXY_COMMIT" \
         && cd /usr/src/mosproxy && go build -o /usr/src/mosproxy/mosproxy \
-        && wget -O /tmp/gfw.conf https://raw.githubusercontent.com/zhuziba/mosdnsrules/f4e75bb37c9bfd97b0bb1c11cb761e4b7d9d1f60/cdns/gfw.conf \
-        && wget -O /tmp/accelerated-domains.china.conf https://raw.githubusercontent.com/zhuziba/mosdnsrules/f4e75bb37c9bfd97b0bb1c11cb761e4b7d9d1f60/cdns/accelerated-domains.china.conf
+        && wget -O /tmp/gfw.conf https://raw.githubusercontent.com/zhuziba/mosdnsrules/17d610ae9eec6977dfb0fd1154ba9c6c695b0b73/cdns/gfw.conf \
+        && wget -O /tmp/accelerated-domains.china.conf https://raw.githubusercontent.com/zhuziba/mosdnsrules/17d610ae9eec6977dfb0fd1154ba9c6c695b0b73/cdns/accelerated-domains.china.conf
 ##### Runtime
 FROM alpine:3.25.1 AS runtime
 ENV MOSPROXY_JSONLOGGER=true

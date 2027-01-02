@@ -1,6 +1,6 @@
 FROM alpine:3.25.1 AS builder
-ARG MOEKOE_COMMIT=ff57a4b99f81642ec02c1e97ce3b3d4fe7c5f25e
-ARG KUGOU_API_COMMIT=ea838d367cd13650920448e4777c52fabbbc72f3
+ARG MOEKOE_COMMIT=f3af151c7d909834ea3eb11b002ed8316124ffac
+ARG KUGOU_API_COMMIT=12f29340af26e7073c72385dc76f50b60df33b24
 RUN apk add --no-cache git nodejs npm
 WORKDIR /usr/src
 RUN git clone https://github.com/MoeKoeMusic/MoeKoeMusic.git app
