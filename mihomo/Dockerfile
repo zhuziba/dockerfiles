@@ -1,6 +1,6 @@
 FROM alpine:3.25.1 AS builder
 ARG CLASH_VERSION=1.19.36
-ARG GEOIP_RELEASE=202612240016
+ARG GEOIP_RELEASE=202612310016
 RUN set -ex \
     && apk --no-cache add curl wget \
     && ARCH=$(uname -m) \
@@ -15,7 +15,7 @@ RUN set -ex \
     && wget -O /tmp/Country.mmdb https://github.com/Loyalsoldier/geoip/releases/download/${GEOIP_RELEASE}/Country.mmdb \
     && curl --fail --location --retry 3 -o /tmp/geosite.dat \
         "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat" \
-    && echo "a483b587fb5662dbe383b0c96af7284e43992bc6d2aefff322e4005993bb51bc  /tmp/geosite.dat" | sha256sum -c - \
+    && echo "7089e70d6c21999e7b307a088e2a53c44bdffedda82f2fd6b82c8746246c40ff  /tmp/geosite.dat" | sha256sum -c - \
     && wget -O /tmp/gh-pages.zip https://github.com/MetaCubeX/yacd/archive/gh-pages.zip \
     && rm -rf /var/cache/apk/*
 
